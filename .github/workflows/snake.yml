@@ -19,8 +19,8 @@ jobs:
         with:
           github_user_name: patelatwork
           outputs: |
-            dist/snake.svg?palette=github-light
-            dist/snake-dark.svg?palette=github-dark
+            dist/snake.svg?color_snake=#1f3a5f&color_dots=#f6e9d8,#f9d2ac,#f49d6c,#ee7c4c,#e4572e
+            dist/snake-dark.svg?color_snake=#fff4e4&color_dots=#1b3150,#4d4a62,#86585d,#c67058,#ff8a5b
 
       - name: Push to output branch
         uses: crazy-max/ghaction-github-pages@v4

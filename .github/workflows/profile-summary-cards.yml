@@ -30,3 +30,13 @@ jobs:
           UTC_OFFSET: 5
           AUTO_PUSH: true
           THEME: "tokyonight"
+
+      # The action only has fixed themes, so repaint its cards to match the README.
+      - name: Recolour cards
+        run: |
+          git pull --rebase --autostash origin main
+          node scripts/build.mjs
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets
+          git diff --cached --quiet || (git commit -m "Recolour profile summary cards" && git push origin HEAD:main)
